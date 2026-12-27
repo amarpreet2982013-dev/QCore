@@ -17,11 +17,6 @@ and optional JAX integration.
 QCore is a **software simulator**. It does not execute circuits on quantum
 hardware and does not provide a real-time quantum computer interface.
 
-> **Status:** Experimental / beta. The repository is suitable for
-> technical evaluation and reproducible software experiments, but it has not
-> received external independent academic review and does not claim formal
-> certification or institutional endorsement.
-
 ## Contents
 
 - [Overview](#overview)
@@ -136,7 +131,7 @@ flowchart LR
     Worker --> JAX[jax_quantum.py]
 ```
 
-The public entry point is [`src/index.js`](../QCore/src/index.js). It exports:
+The public entry point is [`src/index.js`](../src/index.js). It exports:
 
 - the four simulation engines;
 - `EngineRegistry`, `EngineRegistrationError`, and `EngineNotFoundError`;
@@ -284,8 +279,6 @@ The engine API uses `runIR(ir, shots, options)`. Engine instances also expose
 `supportsGate(...)`, `getLimits(...)`, and, where supported,
 `captureExecutionState(...)` and `restoreExecutionState(...)`.
 
-See the [API guide](../QCore/docs/API.md) and [architecture guide](../QCore/docs/ARCHITECTURE.md).
-
 ## Testing
 
 Run the commands from the QCore repository root:
@@ -308,9 +301,6 @@ checkpoint, sparse, and independent audit tests. The Python command covers the
 JSON-lines bridge, JAX simulation, trajectories, gradients, input validation,
 and missing-JAX fallback.
 
-The test command is defined in [`package.json`](../QCore/package.json), and
-test files are in [`tests/`](../QCore/tests/).
-
 ## Numerical and mathematical validation
 
 The repository's mathematical evidence uses an independent NumPy reference
@@ -318,7 +308,6 @@ implementation that does not call QCore. Expected values are derived from
 standard quantum definitions, then compared with QCore execution.
 
 Current audit totals from
-[`MATHEMATICAL_PROOFS/results.json`](../QCore/MATHEMATICAL_PROOFS/results.json):
 
 | Result | Count |
 |---|---:|
@@ -331,13 +320,6 @@ Current audit totals from
 The two skipped records are not failures. These are numerical validation
 checks, **not** a formal mathematical proof of the entire simulator.
 
-Evidence:
-
-- [Correctness report](../QCore/MATHEMATICAL_PROOFS/CORRECTNESS_REPORT.md)
-- [Independent audit](../QCore/MATHEMATICAL_PROOFS/INDEPENDENT_AUDIT.md)
-- [Methodology](../QCore/MATHEMATICAL_PROOFS/METHODOLOGY.md)
-- [Machine-readable results](../QCore/MATHEMATICAL_PROOFS/results.json)
-
 ## Cross-simulator evidence
 
 The repository's staged cross-simulator report records **30/30 checks passed**
@@ -348,13 +330,6 @@ documented as incomplete rather than represented as a pass.
 The benchmark evidence separately records **666** performance comparisons
 against Qiskit Aer, Cirq, PennyLane, and Quimb. Those comparisons are timing
 evidence, not a correctness-equivalence claim.
-
-See:
-
-- [Independent mathematical audit](../QCore/MATHEMATICAL_PROOFS/INDEPENDENT_AUDIT.md)
-- [Benchmark scorecard](../QCore/BENCHMARK_PROOFS/COMPETITIVE_SCORECARD.md)
-- [Benchmark methodology](../QCore/BENCHMARK_PROOFS/METHODOLOGY.md)
-- [Raw benchmark results](../QCore/BENCHMARK_PROOFS/raw_results.json)
 
 ## Performance
 
@@ -373,12 +348,6 @@ most competitive on the CX workload, with 24 wins out of 90 comparisons.
 These measurements are environment-specific. They do not establish that QCore
 is universally faster than Qiskit Aer, Cirq, PennyLane, or Quimb.
 
-Evidence:
-
-- [Benchmark scorecard](../QCore/BENCHMARK_PROOFS/COMPETITIVE_SCORECARD.md)
-- [Independent audit](../QCore/BENCHMARK_PROOFS/INDEPENDENT_AUDIT.md)
-- [Raw results](../QCore/BENCHMARK_PROOFS/raw_results.json)
-
 ## Optimisation 001
 
 Optimisation 001 replaces the per-shot linear CDF scan in
@@ -395,13 +364,6 @@ The report records:
 
 These are measured results for the tested circuits and hardware, not a general
 performance guarantee.
-
-Evidence:
-
-- [Optimisation report](../QCore/OPTIMISATION_PROOFS/OPTIMISATION_001_REPORT.md)
-- [Machine-readable results](../QCore/OPTIMISATION_PROOFS/OPTIMISATION_001_RESULTS.json)
-
-## Known limitations
 
 ### Numerical and implementation limits
 
@@ -429,9 +391,6 @@ The staged reports preserve executed test and benchmark results. They do not
 constitute formal certification, IBM endorsement, or a mathematical proof of
 the entire simulator.
 
-See the [limitations guide](../QCore/docs/LIMITATIONS.md) and
-[complete file inventory](../QCore/FILE_INVENTORY.md).
-
 ## Roadmap
 
 No formal roadmap is published in this repository. The following priorities
@@ -456,12 +415,16 @@ should:
 
 ## License and acknowledgements
 
-QCore is licensed under the Apache License, Version 2.0. See:
+Copyright 2026 Amarpreet Singh Cheema
 
-- [LICENSE](../QCore/LICENSE)
-- [NOTICE](../QCore/NOTICE)
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-The mathematical methodology acknowledges standard references including
-Nielsen and Chuang, Preskill, Aaronson-Gottesman, Kraus, Choi, and Davis.
-See the [mathematical methodology](../QCore/MATHEMATICAL_PROOFS/METHODOLOGY.md)
-for the evidence map.
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
