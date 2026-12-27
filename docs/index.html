@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QCore Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">QUANTUM SOFTWARE SIMULATOR</p>
+      <h1>Explore quantum circuits with QCore.</h1>
+      <p class="intro">
+        A clean, standalone interface for learning about state-vector,
+        density-matrix, stabilizer, and sparse simulation.
+      </p>
+      <button id="run-demo" type="button">Run demo</button>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <h2>Demo output</h2>
+      <p id="status">Ready to simulate a two-qubit Bell state.</p>
+      <div class="results">
+        <div><span>00</span><strong id="result-00">0%</strong></div>
+        <div><span>11</span><strong id="result-11">0%</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

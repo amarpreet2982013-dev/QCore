@@ -1,0 +1,55 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BitFlipChannel = void 0;
+const NoiseModel_1 = require("./NoiseModel");
+
+/**
+ * Bit-flip channel.
+ *
+ * Applies a bit-flip (Pauli X) error with probability p:
+ *
+ *   ρ' = (1-p) ρ + p X ρ X
+ *
+ * Kraus operators:
+ *   E₀ = √(1-p) I = [[√(1-p), 0], [0, √(1-p)]]
+ *   E₁ = √p     X = [[0, √p], [√p, 0]]
+ *
+ * Parameters:
+ *   p - Flip probability, must be in [0, 1].
+ *     p = 0: No error (identity channel).
+ *     p = 1: Bit always flipped (X ρ X).
+ *     p = 0.5: Maximally noisy bit-flip channel.
+ *
+ * @example
+ * const noise = new BitFlipChannel({ p: 0.01 });
+ * const result = noise.apply(rhoReal, rhoImag, numQubits, [0]);
+ */
+class BitFlipChannel extends NoiseModel_1.NoiseModel {
+    constructor(params = {}) {
+        super(params);
+        this.p = params.p ?? 0;
+    }
+    validateParams(params) {
+        const p = params.p ?? 0;
+        if (typeof p !== "number" || !isFinite(p) || p < 0 || p > 1) {
+            throw new Error(`BitFlipChannel: parameter 'p' must be a number in [0, 1], got ${p}.`);
+        }
+    }
+    getId() {
+        return "bit-flip";
+    }
+    getDescription() {
+        return `Bit-flip channel (p = ${this.p})`;
+    }
+    getKrausOperators(qubit) {
+        const p = this.p;
+        const sqrt1mp = Math.sqrt(1 - p);
+        const sqrtp = Math.sqrt(p);
+        // E₀ = √(1-p) I
+        const e0 = [sqrt1mp, 0, 0, 0, 0, 0, sqrt1mp, 0];
+        // E₁ = √p X = [[0, √p], [√p, 0]]
+        const e1 = [0, 0, sqrtp, 0, sqrtp, 0, 0, 0];
+        return [e0, e1];
+    }
+}
+exports.BitFlipChannel = BitFlipChannel;

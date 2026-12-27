@@ -1,0 +1,2 @@
+# QCore currently contains no Python source files or Python test suite.
+# No third-party Python packages are therefore required by the repository.

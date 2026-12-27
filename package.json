@@ -1,0 +1,47 @@
+{
+  "name": "qcore-quantum-simulator",
+  "version": "0.1.0",
+  "description": "A standalone CommonJS quantum simulator with state-vector, density-matrix, stabilizer, sparse, noise, compiler, language, and debugger components.",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js tests/compiler/*.test.js tests/math/*.test.js",
+    "check": "node --check index.js"
+  },
+  "files": [
+    "index.js",
+    "StateVectorSimulator.js",
+    "DensityMatrixSimulator.js",
+    "StabilizerSimulator.js",
+    "SparseStateVectorSimulator.js",
+    "EngineRegistry.js",
+    "QuantumDebugger.js",
+    "DebuggerService.js",
+    "noise/*.js",
+    "backend/src/compiler/*.js",
+    "backend/src/languages/*.js",
+    "backend/src/languages/openqasm2/*.js",
+    "backend/src/languages/openqasm3/*.js",
+    "backend/src/languages/qsharp/*.js",
+    "backend/src/languages/quil/*.js",
+    "docs/API.md",
+    "README.md"
+  ],
+  "keywords": [
+    "quantum",
+    "quantum-simulator",
+    "state-vector",
+    "density-matrix",
+    "stabilizer",
+    "sparse",
+    "noise",
+    "compiler"
+  ]
+}

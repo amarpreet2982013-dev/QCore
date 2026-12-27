@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use QCore in your research, please cite it using the metadata below."
+title: "QCore: Quantum Computing Simulator"
+type: software
+authors:
+  - family-names: "Cheema"
+    given-names: "Amarpreet Singh"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/amarpreet2982013-dev/QCore"
+abstract: "QCore is a standalone quantum computing simulator providing state-vector, density-matrix, stabilizer, and sparse simulation engines, along with noise models, debugging, and quantum language adapters."
